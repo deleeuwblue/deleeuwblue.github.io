@@ -204,7 +204,9 @@ export AZURE_LOCATION="eastus"
 export AZURE_ACCOUNT="adamdeleeuw"
 export AZURE_PROJECT="proj-default"
 export AZURE_AGENT_NAME="hello-world-python-responses"
+#This comes from Profile->About in the UI
 export WXO_TENANT_ID=""
+#This comes from Profile->Settings
 export WXO_OTEL_EXPORT_URL="https://api.eu-west-2.dl.watson-orchestrate.ibm.com/instances/<instanceID>/v1/orchestrate/inject/traces"
 export ENVIRONMENT_NAME="draft"   # or "live"
 # Minimal form — single agent (tenant/url from globals above):
@@ -217,13 +219,17 @@ export TOKEN_URL=https://account-iam.platform.saas.ibm.com/api/2.0/apikeys/token
 export API_KEY=az....
 export AZURE_AI_MODEL_DEPLOYMENT_NAME="gpt-5"
 export AGENT_SOURCE_DIR="../hello-world-python-responses/src/hello-world-python-responses"
-export WXO_AGENT_ID=f6875448-53e1-4493-b6f4-079b12675dea
-export WXO_AGENT_NAME=hello-world-python-responses
 ```
 
-The WXO_OTEL_EXPORT_URL and TOKEN_URL are configured for watsonx Orchestrate running as SaaS on AWS. Note the WXO_AGENT_ID and WXO_AGENT_NAME result from the external agent registration on watsonx Orchestrate in the previous section.
+Note the <agentID> results from the external agent registration on watsonx Orchestrate in the previous section. The agent name must match the Azure Foundry agent name.
 
-Run command `wire_agent.sh --azure` (there is also a --dry-run flag). This will repackage the agent, without changing its code, and deploy a new version to Azure Foundry.
+In this example, the WXO_OTEL_EXPORT_URL and TOKEN_URL are configured for watsonx Orchestrate running as SaaS on AWS. For IBM Cloud, the values would be something like this:
+```sh
+export TOKEN_URL=https://iam.cloud.ibm.com/identity/token
+export WXO_OTEL_EXPORT_URL="https://api.us-south.watson-orchestrate.cloud.ibm.com/instances/<instanceID>/v1/orchestrate/inject/traces"
+```
+
+Run command `wire_agent.sh --azure --hosted` (there is also a --dry-run flag). This will repackage the agent, without changing its code, and deploy a new version to Azure Foundry.
 
 ## Testing the agent and observing via the watsonx Orchestrate control plane
 
