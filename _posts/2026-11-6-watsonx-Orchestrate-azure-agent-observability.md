@@ -221,7 +221,7 @@ export AZURE_AI_MODEL_DEPLOYMENT_NAME="gpt-5"
 export AGENT_SOURCE_DIR="../hello-world-python-responses/src/hello-world-python-responses"
 ```
 
-Note the <agentID> results from the external agent registration on watsonx Orchestrate in the previous section. The agent name must match the Azure Foundry agent name.
+Note the agent_id results from the external agent registration on watsonx Orchestrate in the previous section. The agent name must match the Azure Foundry agent name.
 
 In this example, the WXO_OTEL_EXPORT_URL and TOKEN_URL are configured for watsonx Orchestrate running as SaaS on AWS. For IBM Cloud, the values would be something like this:
 ```sh
