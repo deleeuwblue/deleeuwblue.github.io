@@ -149,6 +149,7 @@ Deploy the agent.
 
 ```sh
 azd auth login
+cd hello-world-python-responses
 azd deploy
 ```
 
