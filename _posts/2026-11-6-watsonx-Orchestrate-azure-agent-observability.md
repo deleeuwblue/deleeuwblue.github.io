@@ -194,7 +194,7 @@ With the assumption that the agent will be invoked directly and not via watsonx 
 
 The [documentation](https://www.ibm.com/docs/en/watsonx/watson-orchestrate/base?topic=agents-integrating-tracing-azure-ai-foundry#azure-integration__configuring-tracing-for-kind-hosted-agents) explains how to do this for a hosted agent.
 
-The process involves downloading a zip file from the IBM documentation. It includes a `wire_agent.sh` script which repackages the existing agent code with a `sitecustomize.py` which patches the agents HTTP / RPC handler.
+The process involves cloning a public repo linked from the IBM documentation. It includes a `wire_agent.sh` script which repackages the existing agent code with a `sitecustomize.py` which patches the agents HTTP / RPC handler.
 
 Prior to running the `wire_agent.sh` script, setup `config/azure.env` with the following variables.
 
@@ -229,8 +229,21 @@ In this example, the WXO_OTEL_EXPORT_URL and TOKEN_URL are configured for watson
 export TOKEN_URL=https://iam.cloud.ibm.com/identity/token
 export WXO_OTEL_EXPORT_URL="https://api.us-south.watson-orchestrate.cloud.ibm.com/instances/<instanceID>/v1/orchestrate/inject/traces"
 ```
+The wire_agent.sh requires some Python libraries. Create a venv and install them:
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+pip install azure-ai-projects azure-identity
+```
 
-Run command `wire_agent.sh --azure --hosted` (there is also a --dry-run flag). This will repackage the agent, without changing its code, and deploy a new version to Azure Foundry.
+Run command:
+```sh
+chmod +x wire_agent.sh
+./wire_agent.sh --azure --hosted --dry-run
+./wire_agent.sh --azure --hosted
+```
+
+This will repackage the agent, without changing its code, and deploy a new version to Azure Foundry.
 
 ## Testing the agent and observing via the watsonx Orchestrate control plane
 
