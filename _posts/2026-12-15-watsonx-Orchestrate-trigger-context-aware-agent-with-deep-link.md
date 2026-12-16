@@ -101,8 +101,6 @@ The JWT serves multiple functions:
 - Context Passing: The payload of the signed JWT contains user context (customer ID, customer name, account tier), which cannot be tampered with.
 - Agent customisation: Because the agent reads these context variables, it can immediately offer the user personalized behavior like greeting them by name or automatically calculating an increased interest rate based on their "Platinum" account tier.
 
-
-
 ## How the agent launch works
 
 When a user clicks Apply now (or visits a deep-link such as `?journey=savings-apply&product=5-year-fixed`), the following launch sequence is triggered:
@@ -126,6 +124,8 @@ The agent invokes the workflow (agent/savings_application_flow.py) which takes `
 1. Looks up the terms and the rate for this customer (Platinum adds 0.50% for the first year).
 2. Branch on `product_id`: Easy Access gets a short form (deposit, funding source); the fixed terms also ask what to do at maturity.
 3. Submits the application. The tool either **accepts** it, **refers** deposits over £100,000 for manual review, or **rejects** deposits below the account minimum. The outcome is shown in the chat.
+
+![bankingAgent](/assets/img/2026-12-15-watsonx-Orchestrate-trigger-context-aware-agent-with-deep-link/agentic_workflow.png)
 
 ## Trying it out
 
