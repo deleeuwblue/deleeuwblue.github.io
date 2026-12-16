@@ -17,7 +17,7 @@ My requirements were as follows:
 
 Here's an image of the working sample:
 
-![bankingAgent](/assets/img/watsonx-Orchestrate-trigger-context-aware-agent-with-deep-link/image1.png)
+![bankingAgent](/assets/img/watsonx-Orchestrate-trigger-context-aware-agent-with-deep-link/deep_link_agent.png)
 
 ## Example source code
 
