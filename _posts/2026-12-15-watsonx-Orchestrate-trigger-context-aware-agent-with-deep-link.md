@@ -111,12 +111,7 @@ When a user clicks Apply now (or visits a deep-link such as `?journey=savings-ap
 2. Retrieve Context: The JavaScript intercepts outgoing chat messages using the `pre:send` lifecycle hook of the widget. It attaches contextual variables (`journey`, `selected_product`, `selected_product_name`, and `entry_point`) directly to the chat's context so the backend agent understands what product the user clicked. There is a clear separation of concerns with a dual channel context strategy:
     - Signed JWT: Tamper-proof identity (customer ID, name, account tier)
     - pre:send lifecycle hook: Dynamic navigation state (journey, product, entry point - i.e. Apply Now button or email link)
-3. Launch Notification: The JavaScript brings up the chat window and sends a silent initial trigger message to the agent using `chat.send(..., { silent: true })`. The user only sees the greeting response from the agent, starting the application journey seamlessly. The initial message is a special prompt engineering handshake:
-
-```javascript
-await chat.send(`[APPLY_NOW] The customer pressed Apply now on the ${journey.productName}...`, { silent: true });
-``` 
-
+3. Launch Notification: The JavaScript brings up the chat window and sends a silent initial trigger message to the agent using `chat.send(..., { silent: true })`. The user only sees the greeting response from the agent, starting the application journey seamlessly. The initial message is a special prompt engineering handshake `[APPLY_NOW] The customer pressed Apply now on the ${journey.productName}...`
 4. The agent instructions explicitly parse [APPLY_NOW] as a trigger to greet and present options rather than treating it as user speech or jumping directly into the form.
 
 ## Advanced UI considerations
