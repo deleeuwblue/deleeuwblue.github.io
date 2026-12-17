@@ -1,5 +1,5 @@
 ---
-title: How To Trigger a Context Aware watsonx Orchestrate Agent With a Deep Link
+title: How to Trigger a Context-Aware watsonx Orchestrate Agent with a Deep Link
 date: 2026-12-15 09:03:00 +/-0000
 layout: post
 author: [adamdeleeuw]
